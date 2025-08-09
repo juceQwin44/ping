@@ -1,0 +1,204 @@
+*, *::before, *::after{ 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+@font-face {
+    font-family: 'Libre Franklin';
+    src: url("./fonts/LibreFranklin-VariableFont_wght.ttf");
+}
+
+:root {
+    --blue: hsl(223, 87%, 63%);
+    --paleblue: hsl(223, 100%, 88%);
+    --lightred: hsl(354, 100%, 66%);
+    --gray: hsl(0, 0%, 59%);
+    --verydarkblue: hsl(209, 33%, 12%);
+    --white: hsl(0, 0%, 100%);
+
+    --text-base: 20px;
+
+    --font-light: 300;
+    --font-medium: 600;
+    --font-bold: 700;
+
+    --sans-serif: "Libre Franklin", sans-serif;
+}
+
+body {
+    font-size: var(--text-base);
+    font-family: var(--sans-serif);
+    font-weight: var(--font-light);
+    color: var(--gray);
+}
+
+
+.sr-only:not(:focus):not(:active) { 
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap; 
+  width: 1px;
+}
+
+
+main {
+    min-height: 100vh;
+    padding: 5rem 2rem 3rem 2rem;
+    text-align: center;
+}
+
+.logo {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    font-weight: var(--font-light);
+    margin-bottom: 1rem;
+    color: var(--gray);
+}
+
+h1 > span {
+    font-weight: var(--font-bold);
+    color: var(--verydarkblue);
+}
+
+.description {
+    margin-bottom: 1.5rem;
+    color: var(--verydarkblue);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+    margin-bottom: 4rem;
+}
+
+input {
+    padding: 1rem;
+    border-radius: 40px;
+    font-size: var(--text-base);
+    border: 1px solid var(--paleblue);
+    width: 100%;
+}
+
+input::placeholder {
+    color: var(--paleblue);
+}
+
+input:focus {
+    outline: 2px solid var(--paleblue);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 10px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+#errorMessage  {
+    color: var(--lightred);
+    font-style: italic;
+    font-size: 15px;
+}
+
+.invalid {
+    border: 1px solid var(--lightred);
+    color: var(--lightred);
+}
+
+.invalid:focus {
+    outline: 2px solid var(--lightred);
+}
+
+.invalid::placeholder {
+    color: var(--lightred);
+}
+
+.hidden {
+    display: none;
+}
+
+button[type="submit"] {
+    padding: 1rem;
+    border-radius: 40px;
+    border: none;
+    font-size: var(--text-base);
+    background-color: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+    font-weight: var(--font-medium);
+    font-family: var(--sans-serif);
+    transition: opacity 350ms ease-in-out;
+}
+
+button[type="submit"]:hover {
+    opacity: 0.8;
+    box-shadow: 2px 5px 15px 0 var(--paleblue);
+}
+
+.illustration {
+    width: 100%;
+    margin-bottom: 200px;
+}
+
+.social-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 30px;
+    margin-bottom: 3rem;
+}
+
+.social-group > a {
+    width: 50px;
+    height: 50px;
+    display: inline-block;
+    padding: 0.5rem;
+    border: 1px solid var(--paleblue);
+    border-radius: 100%;
+    color: var(--blue);
+    transition: color 150ms ease-in-out;
+}
+
+.social-group > a:hover{ 
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+
+
+@media screen and (min-width: 800px) {
+    
+    main {
+        width: 700px;
+        margin: 0 auto;
+    }
+
+    form {
+        flex-direction: row;
+        align-items: start;
+        row-gap: 0;
+        column-gap: 10px;
+        width: 100%;
+    }
+
+    .form-group {
+        width: 70%;
+        align-items: start;
+    }
+
+    button {
+        width: 30%;
+    }
+
+}
